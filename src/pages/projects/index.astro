@@ -1,0 +1,19 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection } from "astro:content";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const projects = (await getCollection("projects", (p) => !p.data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<Base title="Projects">
+  <h1>Projects</h1>
+  <ul class="list">
+    {projects.map((p) => (
+      <li>
+        <a href={`${base}/projects/${p.id}`}>{p.data.title}</a><br />
+        <span class="muted">{p.data.description}</span>
+      </li>
+    ))}
+  </ul>
+</Base>

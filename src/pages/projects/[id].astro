@@ -1,0 +1,18 @@
+---
+import Base from "../../layouts/Base.astro";
+import Sim from "../../components/Sim.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects", (p) => !p.data.draft);
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+<Base title={project.data.title} description={project.data.description}>
+  <h1>{project.data.title}</h1>
+  <p class="muted">{project.data.description}</p>
+  {project.data.sim && <Sim name={project.data.sim} />}
+  <Content />
+</Base>

@@ -1,0 +1,27 @@
+/* ✏️ Edit these to restyle the whole site. */
+:root {
+  --bg: #fafaf7;
+  --fg: #1a1a1a;
+  --muted: #7a7a7a;
+  --accent: #b5651d;
+  --card: #ffffff;
+  --border: #e4e2dc;
+
+  --font-body: system-ui, sans-serif;
+  --font-heading: Georgia, serif;
+  --font-mono: ui-monospace, monospace;
+
+  --max-width: 760px;
+  --radius: 10px;
+}
+
+/* Dark mode: follows the visitor's system setting */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141414;
+    --fg: #ececec;
+    --muted: #9a9a9a;
+    --card: #1d1d1d;
+    --border: #2e2e2e;
+  }
+}

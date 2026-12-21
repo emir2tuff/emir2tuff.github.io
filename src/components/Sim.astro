@@ -1,0 +1,17 @@
+---
+// Embeds a simulation from src/sims/<name>.ts.
+// Each sim file exports: mount(canvas: HTMLCanvasElement): void
+interface Props { name: string; width?: number; height?: number }
+const { name, width = 800, height = 500 } = Astro.props;
+---
+<canvas class="sim" data-sim={name} width={width} height={height}></canvas>
+
+<script>
+  const sims = import.meta.glob<{ mount: (c: HTMLCanvasElement) => void }>("../sims/*.ts");
+
+  for (const canvas of document.querySelectorAll<HTMLCanvasElement>("canvas[data-sim]")) {
+    const loader = sims[`../sims/${canvas.dataset.sim}.ts`];
+    if (loader) loader().then((m) => m.mount(canvas));
+    else console.warn(`No sim called "${canvas.dataset.sim}" in src/sims/`);
+  }
+</script>
